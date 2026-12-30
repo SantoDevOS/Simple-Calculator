@@ -26,17 +26,18 @@
       effects.runTypewriter(subtitleEl, cfg.welcome.subtitle, 38);
     }, 450);
 
-    // Pequeños corazones flotantes en el fondo de bienvenida
+    // Pequeños corazones flotantes en el fondo de bienvenida (visibles desde el primer instante)
     if (floatingLayer && !effects.prefersReducedMotion()) {
-      const heartCount = window.innerWidth < 640 ? 12 : 20;
+      const heartCount = window.innerWidth < 640 ? 18 : 28;
       for (let i = 0; i < heartCount; i += 1) {
         const glyph = document.createElement("span");
         glyph.className = "welcome-heart-glyph";
         glyph.textContent = i % 3 === 0 ? "♡" : "♥";
         glyph.style.left = `${Math.random() * 94 + 3}%`;
-        glyph.style.fontSize = `${Math.random() * 14 + 10}px`;
-        glyph.style.setProperty("--dur", `${(Math.random() * 9 + 10).toFixed(1)}s`);
-        glyph.style.setProperty("--delay", `${(Math.random() * 9).toFixed(1)}s`);
+        glyph.style.fontSize = `${Math.random() * 13 + 13}px`;
+        const dur = Math.random() * 8 + 9;
+        glyph.style.setProperty("--dur", `${dur.toFixed(1)}s`);
+        glyph.style.setProperty("--delay", `-${(Math.random() * dur).toFixed(1)}s`);
         glyph.style.setProperty("--drift-x", `${Math.round((Math.random() - 0.5) * 90)}px`);
         glyph.style.setProperty("--spin", `${Math.round((Math.random() - 0.5) * 45)}deg`);
         floatingLayer.appendChild(glyph);

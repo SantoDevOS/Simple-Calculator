@@ -20,10 +20,10 @@
   />
 
   <!-- Estilos modulares -->
-  <link rel="stylesheet" href="styles/tokens.css?v=3" />
-  <link rel="stylesheet" href="styles/base.css?v=3" />
-  <link rel="stylesheet" href="styles/animations.css?v=3" />
-  <link rel="stylesheet" href="styles/sections.css?v=3" />
+  <link rel="stylesheet" href="styles/tokens.css?v=4" />
+  <link rel="stylesheet" href="styles/base.css?v=4" />
+  <link rel="stylesheet" href="styles/animations.css?v=8" />
+  <link rel="stylesheet" href="styles/sections.css?v=9" />
 </head>
 <body class="journey-locked">
   <!-- Partículas suaves, brillos y corazones flotantes -->
@@ -204,6 +204,9 @@
 
     <!-- PANTALLA 7: EL FINAL -->
     <section id="final" class="story-section section--dark finale-section" aria-labelledby="finale-title">
+      <!-- Fondo collage infinito (se monta y desliza de derecha a izquierda al desbloquear El Final) -->
+      <div class="finale-collage-bg" id="finale-collage-bg" aria-hidden="true"></div>
+
       <div class="container">
         <div class="section-header reveal">
           <p class="section-eyebrow" id="finale-eyebrow">Capítulo Final · Para siempre en mi historia</p>
@@ -341,25 +344,26 @@
   </div>
 
   <!-- Datos editables -->
-  <script src="data/config.js?v=3" defer></script>
-  <script src="data/photos.js?v=3" defer></script>
-  <script src="data/quiz.js?v=3" defer></script>
-  <script src="data/reasons.js?v=3" defer></script>
-  <script src="data/letters.js?v=3" defer></script>
-  <script src="data/secrets.js?v=3" defer></script>
+  <script src="data/config.js?v=4" defer></script>
+  <script src="data/photos.js?v=6" defer></script>
+  <script src="data/quiz.js?v=4" defer></script>
+  <script src="data/reasons.js?v=4" defer></script>
+  <script src="data/letters.js?v=4" defer></script>
+  <script src="data/secrets.js?v=4" defer></script>
+  <script src="data/collage.js?v=8" defer></script>
 
   <!-- Lógica modular -->
-  <script src="js/state.js?v=3" defer></script>
-  <script src="js/effects.js?v=3" defer></script>
-  <script src="js/audio.js?v=3" defer></script>
-  <script src="js/components/welcome.js?v=3" defer></script>
-  <script src="js/components/gallery.js?v=3" defer></script>
-  <script src="js/components/quiz.js?v=3" defer></script>
-  <script src="js/components/reasons.js?v=3" defer></script>
-  <script src="js/components/letters.js?v=3" defer></script>
-  <script src="js/components/counter.js?v=3" defer></script>
-  <script src="js/components/finale.js?v=3" defer></script>
-  <script src="js/components/secrets.js?v=3" defer></script>
-  <script src="js/app.js?v=3" defer></script>
+  <script src="js/state.js?v=4" defer></script>
+  <script src="js/effects.js?v=6" defer></script>
+  <script src="js/audio.js?v=4" defer></script>
+  <script src="js/components/welcome.js?v=7" defer></script>
+  <script src="js/components/gallery.js?v=4" defer></script>
+  <script src="js/components/quiz.js?v=4" defer></script>
+  <script src="js/components/reasons.js?v=4" defer></script>
+  <script src="js/components/letters.js?v=4" defer></script>
+  <script src="js/components/counter.js?v=4" defer></script>
+  <script src="js/components/finale.js?v=8" defer></script>
+  <script src="js/components/secrets.js?v=4" defer></script>
+  <script src="js/app.js?v=4" defer></script>
 </body>
 </html>

@@ -96,9 +96,17 @@
       const card = document.createElement("div");
       card.className = "polaroid-card";
 
+      const mediaStyle = [
+        `object-position: ${photo.objectPosition || (isVideo ? "50% 50%" : "50% 30%")}`,
+        photo.previewScale ? `--media-scale: ${photo.previewScale}` : "",
+        photo.previewOrigin ? `transform-origin: ${photo.previewOrigin}` : ""
+      ]
+        .filter(Boolean)
+        .join("; ");
+
       const mediaMarkup = isVideo
-        ? `<video src="${photo.src}" muted loop playsinline autoplay preload="metadata" style="object-position: ${photo.objectPosition || "50% 50%"}"></video>`
-        : `<img src="${photo.src}" alt="${photo.title}" style="object-position: ${photo.objectPosition || "50% 30%"}" loading="lazy" />`;
+        ? `<video src="${photo.src}" muted loop playsinline autoplay preload="metadata" style="${mediaStyle}"></video>`
+        : `<img src="${photo.src}" alt="${photo.title}" style="${mediaStyle}" loading="lazy" />`;
 
       // Frente de la Polaroid
       const front = document.createElement("div");

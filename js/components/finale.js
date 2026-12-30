@@ -11,10 +11,89 @@
     const stateApi = window.NuestroUniversoState;
     const effects = window.NuestroUniversoEffects;
 
+    const finaleSection = document.getElementById("final");
+    const collageHost = document.getElementById("finale-collage-bg");
     const eyebrowEl = document.getElementById("finale-eyebrow");
     const titleEl = document.getElementById("finale-title");
     const lockedBox = document.getElementById("finale-locked");
     const unlockedBox = document.getElementById("finale-unlocked");
+
+    let collageMounted = false;
+
+    function buildCollageTile(item) {
+      const tile = document.createElement("div");
+      tile.className = `collage-tile collage-tile--${item.shape || "wide"}`;
+
+      if (item.type === "video") {
+        const video = document.createElement("video");
+        video.src = item.src;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.setAttribute("muted", "");
+        video.setAttribute("loop", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("autoplay", "");
+        video.preload = "metadata";
+        video.style.objectPosition = item.position || "50% 50%";
+        tile.appendChild(video);
+      } else {
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.style.objectPosition = item.position || "50% 50%";
+        tile.appendChild(img);
+      }
+
+      return tile;
+    }
+
+    function mountCollageBackground() {
+      if (collageMounted || !collageHost) return;
+      const rows = window.NUESTRO_UNIVERSO_DATA.collageRows;
+      if (!Array.isArray(rows) || !rows.length) return;
+
+      collageMounted = true;
+      const viewport = document.createElement("div");
+      viewport.className = "finale-collage-viewport";
+
+      rows.forEach((rowCfg) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "finale-collage-row";
+
+        const track = document.createElement("div");
+        track.className = "finale-collage-track";
+        track.style.setProperty("--marquee-dur", `${rowCfg.durationSec || 66}s`);
+
+        // Duplicamos los elementos una vez para lograr un deslizamiento infinito sin cortes
+        const doubled = [...rowCfg.items, ...rowCfg.items];
+        doubled.forEach((item) => {
+          track.appendChild(buildCollageTile(item));
+        });
+
+        rowEl.appendChild(track);
+        viewport.appendChild(rowEl);
+      });
+
+      const veil = document.createElement("div");
+      veil.className = "finale-collage-veil";
+      viewport.appendChild(veil);
+
+      collageHost.appendChild(viewport);
+      if (finaleSection) finaleSection.classList.add("is-collage-active");
+
+      window.requestAnimationFrame(() => {
+        collageHost.classList.add("is-active");
+        collageHost.querySelectorAll("video").forEach((v) => {
+          v.muted = true;
+          v.play().catch(() => {});
+        });
+      });
+    }
 
     const photoImg = document.getElementById("finale-photo-img");
     const photoCaption = document.getElementById("finale-photo-caption");
@@ -61,6 +140,7 @@
       if (state.finaleUnlocked) {
         if (lockedBox) lockedBox.hidden = true;
         if (unlockedBox) unlockedBox.classList.add("is-open");
+        mountCollageBackground();
         return;
       }
 

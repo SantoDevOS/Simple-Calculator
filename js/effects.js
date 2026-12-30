@@ -50,8 +50,8 @@
         alpha: Math.random() * 0.55 + 0.18,
         twinkleSpeed: Math.random() * 0.02 + 0.008,
         phase: Math.random() * Math.PI * 2,
-        kind: i % 5 === 0 ? "heart" : "star",
-        color: i % 3 === 0 ? "229, 201, 139" : "242, 208, 215"
+        kind: i % 3 === 0 ? "heart" : "star",
+        color: i % 3 === 0 ? "214, 34, 66" : "229, 201, 139"
       }));
     }
 
@@ -59,7 +59,7 @@
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(size, size);
-      ctx.fillStyle = `rgba(242, 208, 215, ${alpha * 0.55})`;
+      ctx.fillStyle = `rgba(218, 32, 66, ${Math.min(0.88, alpha * 1.15)})`;
       ctx.beginPath();
       ctx.moveTo(0, 0.35);
       ctx.bezierCurveTo(-0.5, -0.35, -1.25, 0.35, 0, 1.25);
