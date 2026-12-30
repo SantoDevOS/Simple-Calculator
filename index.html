@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un Año y Un Mes · Nuestro Universo</title>
+  <meta name="description" content="Un pequeño universo digital creado especialmente para celebrar nuestro primer año y un mes juntos." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233d0f1d'/%3E%3Cpath d='M32 49 C32 49 14 37.5 14 25.5 C14 19.5 18.6 15 24.2 15 C28 15 30.8 17.2 32 20.1 C33.2 17.2 36 15 39.8 15 C45.4 15 50 19.5 50 25.5 C50 37.5 32 49 32 49 Z' fill='%23e5c98b'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografías: Serif elegante, Manuscrita íntima y Sans-serif limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos modulares -->
+  <link rel="stylesheet" href="styles/tokens.css?v=3" />
+  <link rel="stylesheet" href="styles/base.css?v=3" />
+  <link rel="stylesheet" href="styles/animations.css?v=3" />
+  <link rel="stylesheet" href="styles/sections.css?v=3" />
+</head>
+<body class="journey-locked">
+  <!-- Partículas suaves, brillos y corazones flotantes -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="celebration-layer" aria-hidden="true"></div>
+  <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
+
+  <!-- Barra de navegación flotante (se revela al comenzar el viaje) -->
+  <header class="floating-nav" id="floating-nav" aria-label="Navegación de capítulos">
+    <span class="nav-brand" id="nav-brand">1 año · 1 mes</span>
+
+    <nav aria-label="Capítulos de nuestra historia">
+      <ul class="nav-dots" id="nav-dots">
+        <li><button type="button" class="nav-dot-btn" data-target="historia" title="Nuestra historia" aria-label="Ir a Nuestra historia"></button></li>
+        <li><button type="button" class="nav-dot-btn" data-target="cuestionario" title="¿Cuánto sabés de nosotros?" aria-label="Ir a ¿Cuánto sabés de nosotros?"></button></li>
+        <li><button type="button" class="nav-dot-btn" data-target="motivos" title="Pequeñas cosas que amo de vos" aria-label="Ir a Pequeñas cosas que amo de vos"></button></li>
+        <li><button type="button" class="nav-dot-btn" data-target="cartas" title="Cartas para vos" aria-label="Ir a Cartas para vos"></button></li>
+        <li><button type="button" class="nav-dot-btn" data-target="tiempo" title="El tiempo que llevamos juntos" aria-label="Ir a El tiempo que llevamos juntos"></button></li>
+        <li><button type="button" class="nav-dot-btn" data-target="final" title="El Final" aria-label="Ir a El Final"></button></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        id="heart-widget-btn"
+        class="icon-pill-btn heart-widget-btn"
+        aria-label="Pulsar corazón romántico"
+        title="Tocame"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="pill-label">Latido</span>
+      </button>
+
+      <button
+        type="button"
+        id="music-toggle-btn"
+        class="icon-pill-btn"
+        aria-pressed="false"
+        aria-label="Reproducir música ambiental"
+        title="Música suave"
+      >
+        <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="pill-label" id="music-toggle-label">Música</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       PANTALLA 1: BIENVENIDA
+       ====================================================================== -->
+  <section id="bienvenida" class="welcome-screen" aria-labelledby="welcome-headline">
+    <div class="welcome-floating-hearts" id="welcome-floating-hearts" aria-hidden="true"></div>
+
+    <div class="welcome-card">
+      <div class="welcome-crest" id="welcome-eyebrow">Un pequeño universo hecho solo para vos</div>
+      <h1 class="welcome-headline" id="welcome-headline">Tengo algo preparado para vos...</h1>
+      <p class="welcome-subtitle" id="welcome-subtitle" aria-live="polite"></p>
+
+      <div class="welcome-actions">
+        <button type="button" id="start-journey-btn" class="btn btn--primary">
+          <span id="start-journey-label">Comenzar nuestro viaje</span>
+          <span aria-hidden="true">✦</span>
+        </button>
+        <p class="welcome-hint">
+          <span aria-hidden="true">♡</span>
+          <span>Recorré cada capítulo sin apuro, hay pequeñas sorpresas escondidas</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CONTENIDO PRINCIPAL DEL VIAJE (PANTALLAS 2 A 7)
+       ====================================================================== -->
+  <main id="journey-main" class="journey-main">
+    <!-- PANTALLA 2: NUESTRA HISTORIA -->
+    <section id="historia" class="story-section section--light" aria-labelledby="historia-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Capítulo I · Recuerdos en papel</p>
+          <h2 class="section-title" id="historia-title">Nuestra Historia</h2>
+          <p class="section-lead">
+            Algunos instantes que guardo con el corazón. Podés girar cada fotografía para leer una nota detrás o ampliarla para verla más de cerca.
+          </p>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: ¿CUÁNTO SABÉS DE NOSOTROS? -->
+    <section id="cuestionario" class="story-section section--dark" aria-labelledby="quiz-title">
+      <div class="container container--narrow">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Capítulo II · Complicidad</p>
+          <h2 class="section-title" id="quiz-title">¿Cuánto sabés de nosotros?</h2>
+          <p class="section-lead">
+            Un pequeño juego sobre nuestra historia. No hay notas ni apuros: al completarlo te espera una sorpresa desbloqueable.
+          </p>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+
+        <div class="quiz-shell reveal" id="quiz-container" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: PEQUEÑAS COSAS QUE AMO DE VOS -->
+    <section id="motivos" class="story-section section--light" aria-labelledby="reasons-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Capítulo III · Lo que me enamora cada día</p>
+          <h2 class="section-title" id="reasons-title">Pequeñas cosas que amo de vos</h2>
+          <p class="section-lead">
+            Tocá cada tarjeta para darla vuelta y descubrir algunos de los motivos por los que mi corazón siempre vuelve a vos.
+          </p>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+
+        <p class="reasons-progress reveal" id="reasons-progress" aria-live="polite"></p>
+        <div class="reasons-grid" id="reasons-grid"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 5: CARTAS PARA VOS -->
+    <section id="cartas" class="story-section section--dark" aria-labelledby="letters-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Capítulo IV · Sellada con cariño</p>
+          <h2 class="section-title" id="letters-title">Una carta para vos</h2>
+          <p class="section-lead">
+            Un sobre cerrado con palabras que a veces el día a día pasa rápido, pero que quiero que tengas siempre cerca.
+          </p>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+
+        <div class="envelopes-grid" id="envelopes-grid"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 6: EL TIEMPO QUE LLEVAMOS JUNTOS -->
+    <section id="tiempo" class="story-section section--dark counter-section" aria-labelledby="counter-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" id="counter-eyebrow">Capítulo V · Cada segundo cuenta</p>
+          <h2 class="section-title" id="counter-title">El tiempo que llevamos juntos</h2>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+
+        <div class="counter-grid reveal" id="counter-grid" aria-label="Contador en tiempo real de nuestra relación">
+          <div class="counter-tile">
+            <span class="counter-value" id="counter-days">0</span>
+            <span class="counter-label">Días</span>
+          </div>
+          <div class="counter-tile">
+            <span class="counter-value" id="counter-hours">00</span>
+            <span class="counter-label">Horas</span>
+          </div>
+          <div class="counter-tile">
+            <span class="counter-value" id="counter-minutes">00</span>
+            <span class="counter-label">Minutos</span>
+          </div>
+          <div class="counter-tile">
+            <span class="counter-value" id="counter-seconds">00</span>
+            <span class="counter-label">Segundos</span>
+          </div>
+        </div>
+
+        <div class="counter-quote-card reveal">
+          <blockquote class="counter-quote" id="counter-quote"></blockquote>
+          <p class="counter-footnote" id="counter-footnote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 7: EL FINAL -->
+    <section id="final" class="story-section section--dark finale-section" aria-labelledby="finale-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow" id="finale-eyebrow">Capítulo Final · Para siempre en mi historia</p>
+          <h2 class="section-title" id="finale-title">Elegirte, todos los días</h2>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+
+        <!-- Estado bloqueado hasta recorrer las secciones anteriores -->
+        <div id="finale-locked" class="finale-lock-card reveal"></div>
+
+        <!-- Estado desbloqueado -->
+        <div id="finale-unlocked" class="finale-unlocked">
+          <figure class="finale-photo-frame">
+            <img id="finale-photo-img" src="assets/photos/foto-final.jpg?v=3" alt="Nosotros dos dándonos un beso" />
+            <figcaption>
+              <p class="finale-photo-caption" id="finale-photo-caption"></p>
+              <p class="finale-photo-date" id="finale-photo-date"></p>
+            </figcaption>
+          </figure>
+
+          <article class="finale-dedication-card" id="finale-dedication"></article>
+
+          <div class="finale-heart-stage">
+            <div class="finale-heart-orbit" aria-hidden="true"></div>
+            <button
+              type="button"
+              id="finale-big-heart-btn"
+              class="finale-big-heart-btn"
+              aria-label="Pulsar gran corazón animado"
+              title="Tocá el corazón"
+            >
+              <svg class="finale-big-heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                  <linearGradient id="finaleHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f2d0d7" />
+                    <stop offset="50%" stop-color="#e5c98b" />
+                    <stop offset="100%" stop-color="#c48491" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </button>
+          </div>
+
+          <blockquote class="finale-closing-quote" id="finale-closing-quote"></blockquote>
+          <p class="finale-signature" id="finale-signature"></p>
+
+          <div class="finale-surprise-box">
+            <button type="button" id="finale-surprise-btn" class="btn btn--ghost-dark">
+              <span>Abrir un último detalle guardado para vos</span>
+              <span aria-hidden="true">✧</span>
+            </button>
+            <div class="finale-surprise-reveal" id="finale-surprise-reveal" aria-live="polite">
+              <h4 id="finale-surprise-title"></h4>
+              <p id="finale-surprise-body"></p>
+            </div>
+          </div>
+
+          <div class="finale-actions">
+            <button type="button" id="replay-journey-btn" class="btn btn--primary">
+              <span id="replay-journey-label">Volver a vivir nuestro viaje</span>
+              <span aria-hidden="true">↺</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detalle visual sutil escondido en el borde inferior derecho -->
+  <button
+    type="button"
+    id="hidden-star-btn"
+    class="hidden-star-btn"
+    aria-label="Estrella secreta escondida"
+    title="✦"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+    </svg>
+  </button>
+
+  <!-- Notificación sutil -->
+  <div id="whisper-toast" class="whisper-toast" role="status" aria-live="polite"></div>
+
+  <!-- MODAL: LIGHTBOX DE FOTOGRAFÍAS -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-dialog">
+      <button type="button" class="modal-close-btn" data-close-modal="lightbox-modal" aria-label="Cerrar vista ampliada">×</button>
+      <div class="lightbox-image-frame">
+        <img id="lightbox-img" src="assets/historia/historia-01.jpg" alt="" />
+        <video id="lightbox-video" controls playsinline loop hidden></video>
+      </div>
+      <div class="lightbox-body">
+        <p class="polaroid-date" id="lightbox-date"></p>
+        <h3 class="polaroid-title" id="lightbox-title"></h3>
+        <p class="polaroid-caption" id="lightbox-caption"></p>
+        <p class="lightbox-note" id="lightbox-note"></p>
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" id="lightbox-prev" class="btn btn--ghost-light">← Anterior</button>
+        <span id="lightbox-counter" class="polaroid-date"></span>
+        <button type="button" id="lightbox-next" class="btn btn--ghost-light">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CARTA DESPLEGADA -->
+  <div id="letter-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="letter-modal-heading" hidden>
+    <article class="letter-sheet">
+      <button type="button" class="modal-close-btn" data-close-modal="letter-modal" aria-label="Cerrar carta">×</button>
+      <p class="letter-kicker" id="letter-modal-kicker"></p>
+      <h3 class="letter-heading" id="letter-modal-heading"></h3>
+      <p class="letter-salutation" id="letter-modal-salutation"></p>
+      <div class="letter-paragraphs" id="letter-modal-body"></div>
+      <div class="letter-signoff">
+        <p class="letter-closing" id="letter-modal-closing"></p>
+        <p class="letter-signature" id="letter-modal-signature"></p>
+      </div>
+    </article>
+  </div>
+
+  <!-- MODAL: MENSAJE SECRETO -->
+  <div id="secret-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="secret-modal-title" hidden>
+    <div class="secret-dialog">
+      <button type="button" class="modal-close-btn" data-close-modal="secret-modal" aria-label="Cerrar mensaje secreto">×</button>
+      <p class="section-eyebrow" id="secret-modal-eyebrow"></p>
+      <h3 id="secret-modal-title"></h3>
+      <div class="secret-photo-wrap" id="secret-modal-photo-wrap" hidden>
+        <img id="secret-modal-img" src="assets/photos/sorpresa-secreta.webp" alt="" />
+      </div>
+      <p id="secret-modal-body"></p>
+      <p class="secret-footnote" id="secret-modal-footnote"></p>
+    </div>
+  </div>
+
+  <!-- Datos editables -->
+  <script src="data/config.js?v=3" defer></script>
+  <script src="data/photos.js?v=3" defer></script>
+  <script src="data/quiz.js?v=3" defer></script>
+  <script src="data/reasons.js?v=3" defer></script>
+  <script src="data/letters.js?v=3" defer></script>
+  <script src="data/secrets.js?v=3" defer></script>
+
+  <!-- Lógica modular -->
+  <script src="js/state.js?v=3" defer></script>
+  <script src="js/effects.js?v=3" defer></script>
+  <script src="js/audio.js?v=3" defer></script>
+  <script src="js/components/welcome.js?v=3" defer></script>
+  <script src="js/components/gallery.js?v=3" defer></script>
+  <script src="js/components/quiz.js?v=3" defer></script>
+  <script src="js/components/reasons.js?v=3" defer></script>
+  <script src="js/components/letters.js?v=3" defer></script>
+  <script src="js/components/counter.js?v=3" defer></script>
+  <script src="js/components/finale.js?v=3" defer></script>
+  <script src="js/components/secrets.js?v=3" defer></script>
+  <script src="js/app.js?v=3" defer></script>
+</body>
+</html>

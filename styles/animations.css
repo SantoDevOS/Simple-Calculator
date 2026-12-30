@@ -1,0 +1,239 @@
+/* ============================================================================
+ * ANIMACIONES MODERNAS (@keyframes, REVEALS, 3D, LLUVIA DE CORAZONES)
+ * ============================================================================ */
+
+@keyframes silkGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-108vh) translateX(var(--drift-x, 30px)) scale(1.15) rotate(var(--spin, 18deg));
+    opacity: 0;
+  }
+}
+
+@keyframes heartRainFall {
+  0% {
+    transform: translateY(-12vh) translateX(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(112vh) translateX(var(--drift-x, 40px)) rotate(var(--spin, 180deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes burstFloat {
+  0% {
+    transform: translate(-50%, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1);
+  }
+  100% {
+    transform: translate(calc(-50% + var(--burst-x, 0px)), -135px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes softPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 24px rgba(229, 201, 139, 0.2), 0 0 56px rgba(196, 132, 145, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 36px rgba(229, 201, 139, 0.38), 0 0 82px rgba(242, 208, 215, 0.26);
+  }
+}
+
+@keyframes heartbeatBig {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.12);
+  }
+  28% {
+    transform: scale(1.01);
+  }
+  42% {
+    transform: scale(1.08);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.38);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes caretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes musicBar {
+  0%, 100% {
+    height: 3px;
+  }
+  50% {
+    height: 11px;
+  }
+}
+
+@keyframes answerCorrectPop {
+  0% {
+    transform: scale(0.97);
+  }
+  45% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes answerGentleWobble {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(-6px);
+  }
+  48% {
+    transform: translateX(5px);
+  }
+  74% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes digitTick {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes paperUnfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(-24deg) translateY(38px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes haloOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* IntersectionObserver scroll reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.85s var(--ease-silk),
+    transform 0.85s var(--ease-silk);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Partículas DOM para bursts y lluvia */
+.celebration-heart {
+  position: absolute;
+  top: -32px;
+  color: var(--rose-pastel);
+  user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(30, 6, 13, 0.32));
+  animation: heartRainFall var(--fall-duration, 4.2s) linear forwards;
+}
+
+.burst-phrase {
+  position: fixed;
+  z-index: 95;
+  pointer-events: none;
+  font-family: var(--font-script);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  color: var(--gold-300);
+  text-shadow: 0 4px 18px rgba(24, 5, 10, 0.85);
+  white-space: nowrap;
+  animation: burstFloat 2.1s var(--ease-silk) forwards;
+}
+
+.burst-spark {
+  position: fixed;
+  z-index: 94;
+  pointer-events: none;
+  color: var(--rose-pastel);
+  font-size: 1rem;
+  animation: burstFloat 1.5s var(--ease-silk) forwards;
+}
